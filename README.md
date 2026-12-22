@@ -193,7 +193,8 @@ Following front-matter attributes are possible:
   will not be visible in the radar quadrants but still be available in the overview.
 - **repos**: (optional) Repositories using the item, shown in the sidebar of the item page
   grouped by version. A list of `{ name, url?, version? }` (`url` defaults to
-  `https://github.com/<name>`). Written by `radar release create` for languages; the
+  `https://github.com/<name>`). An optional `versions` list puts the repo under
+  several versions (e.g. cross-builds). Written by `radar release create` for languages; the
   newest release that sets it wins.
 
 ```yaml

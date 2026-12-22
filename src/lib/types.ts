@@ -16,6 +16,7 @@ export interface Repo {
   name: string;
   url: string;
   version?: string;
+  versions?: string[];
 }
 
 export interface Item {

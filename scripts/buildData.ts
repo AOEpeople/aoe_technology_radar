@@ -86,6 +86,9 @@ function parseRepos(id: string, value: unknown): Repo[] | undefined {
       entry?.version === undefined || entry?.version === null
         ? undefined
         : String(entry.version);
+    const versions = Array.isArray(entry?.versions)
+      ? entry.versions.map(String)
+      : undefined;
     return [
       {
         name,
@@ -94,6 +97,7 @@ function parseRepos(id: string, value: unknown): Repo[] | undefined {
             ? entry.url
             : `https://github.com/${name}`,
         ...(version ? { version } : {}),
+        ...(versions?.length ? { versions } : {}),
       },
     ];
   });

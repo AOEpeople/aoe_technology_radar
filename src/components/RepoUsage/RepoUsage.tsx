@@ -21,8 +21,13 @@ function compareVersions(a: string, b: string) {
 export function groupByVersion(repos: Repo[]): [string, Repo[]][] {
   const groups = new Map<string, Repo[]>();
   for (const repo of repos) {
-    const key = repo.version || UNKNOWN;
-    groups.set(key, [...(groups.get(key) || []), repo]);
+    // a repo is listed under each version it uses (e.g. Scala cross-builds)
+    const keys = repo.versions?.length
+      ? repo.versions
+      : [repo.version || UNKNOWN];
+    for (const key of new Set(keys)) {
+      groups.set(key, [...(groups.get(key) || []), repo]);
+    }
   }
   return [...groups.entries()]
     .map(([v, list]): [string, Repo[]] => [
