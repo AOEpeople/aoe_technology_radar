@@ -146,7 +146,9 @@
     "pageOverview": "Technologies Overview",
     "pageSearch": "Search",
     "searchPlaceholder": "What are you looking for?",
-    "metaDescription": ""
+    "metaDescription": "",
+    "repositories": "Used in {count} repositories",
+    "unknownVersion": "Version unknown"
   },
   "fuzzySearch": {
     "threshold": 0.4,

@@ -12,6 +12,12 @@ export interface Revision {
   body?: string;
 }
 
+export interface Repo {
+  name: string;
+  url: string;
+  version?: string;
+}
+
 export interface Item {
   id: string;
   title: string;
@@ -25,6 +31,7 @@ export interface Item {
   tags?: string[];
   release: Release;
   revisions?: Revision[];
+  repos?: Repo[];
   position: [x: number, y: number];
 }
 

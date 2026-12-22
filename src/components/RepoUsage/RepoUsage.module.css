@@ -1,0 +1,56 @@
+.repoUsage {
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.title {
+  margin-top: 0;
+}
+
+.group {
+  + .group {
+    border-top: 1px solid var(--border);
+  }
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--foreground);
+    color: var(--background);
+  }
+}
+
+.version {
+  flex: 1;
+  font-weight: bold;
+}
+
+.count {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0 10px 0 24px;
+  font-size: 14px;
+}
+
+.link {
+  display: block;
+  padding: 4px 0;
+  word-break: break-all;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

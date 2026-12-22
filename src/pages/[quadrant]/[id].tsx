@@ -8,6 +8,7 @@ import { RingBadge } from "@/components/Badge/Badge";
 import { ItemDetail } from "@/components/ItemDetail/ItemDetail";
 import { ItemList } from "@/components/ItemList/ItemList";
 import { QuadrantLink } from "@/components/QuadrantLink/QuadrantLink";
+import { RepoUsage } from "@/components/RepoUsage/RepoUsage";
 import {
   getItem,
   getItems,
@@ -43,6 +44,7 @@ const ItemPage: CustomPage = () => {
           <ItemDetail item={item} />
         </section>
         <aside className={styles.sidebar}>
+          <RepoUsage repos={item.repos} />
           <h3>{quadrant.title}</h3>
           <div className={styles.ringAndQuadrant}>
             <RingBadge ring={item.ring} />

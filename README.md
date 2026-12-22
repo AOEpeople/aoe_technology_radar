@@ -191,6 +191,17 @@ Following front-matter attributes are possible:
 - **tags**: Optional tags for filtering.
 - **featured**: (optional, default "true") If you set this to `false`, the item
   will not be visible in the radar quadrants but still be available in the overview.
+- **repos**: (optional) Repositories using the item, shown in the sidebar of the item page
+  grouped by version. A list of `{ name, url?, version? }` (`url` defaults to
+  `https://github.com/<name>`). Written by `radar release create` for languages; the
+  newest release that sets it wins.
+
+```yaml
+repos:
+  - name: my-org/payments
+    version: "21"
+  - name: my-org/legacy
+```
 
 The name of the .md file acts as item identifier and may overwrite items with
 the same name from older releases.
